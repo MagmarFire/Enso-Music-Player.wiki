@@ -1,1 +1,1 @@
-Welcome to the Enso-Music-Player wiki!
+Welcome to the Ensō Music Player wiki!
