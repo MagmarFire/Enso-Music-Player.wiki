@@ -1,6 +1,6 @@
-Ensō was written with ease-of-use in mind. That philosophy extends to its setup, as well.
+# Getting Started
 
-## Getting Started
+Ensō was written with ease-of-use in mind. That philosophy extends to its setup, as well.
 
 ### Installation
 
@@ -21,3 +21,24 @@ Looking at the component, you'll see a few options. Under **Track Settings**, yo
 Set each object up with a unique name, a track, and loop points (if necessary; leave them at 0 if they have the aforementioned meta tags and you want to use those). Now you're ready to use Ensō in your scene!
 
 ### Basic Use
+
+When Ensō is all set up, you're ready to use it. It won't start playing your music automatically, though; you need to tell it what to play. If you want to, say, automatically play the first song in your queue, you can write a simple script to do just that (the following assumes the component is attached to the same object that Ensō is attached to:
+
+```c#
+using UnityEngine;
+using EnsoMusicPlayer;
+
+public class PlayFirst : MonoBehaviour
+{
+    MusicPlayer musicPlayer;
+
+    void Start()
+    {
+        musicPlayer = GetComponent<MusicPlayer>();
+
+        musicPlayer.Play(musicPlayer.Tracks[0]);
+    }
+}
+```
+
+The song will then play and then loop back to the original specified loop point after it reaches the end. That's all! Enjoy your nice, seamlessly-looping music!
