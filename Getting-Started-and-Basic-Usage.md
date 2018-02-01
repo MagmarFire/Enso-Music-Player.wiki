@@ -22,7 +22,7 @@ Set each object up with a unique name, a track, and loop points (if necessary; l
 
 ### Basic Use
 
-When Ensō is all set up, you're ready to use it. It won't start playing your music automatically, though; you need to tell it what to play. If you want to, say, automatically play the first song in your queue, you can write a simple script to do just that (the following assumes the component is attached to the same object that Ensō is attached to:
+When Ensō is all set up, you're ready to use it. It won't start playing your music automatically, though; you need to tell it what to play. If you want to, say, automatically play the first song in your queue, you can write a simple script to do just that (the following assumes the component is attached to the same object that Ensō is attached to):
 
 ```c#
 using UnityEngine;
