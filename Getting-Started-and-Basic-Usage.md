@@ -1,0 +1,23 @@
+Ensō was written with ease-of-use in mind. That philosophy extends to its setup, as well.
+
+## Getting Started
+
+### Installation
+
+Before you can do anything, obviously, you must first download Ensō and import it into your project. You can do so from either the [Unity Asset Store](https://assetstore.unity.com/packages/tools/audio/ens-music-player-108759) or on [GitHub](https://github.com/MagmarFire/Enso-Music-Player). Whichever method you choose is up to you, but you should be mindful of the pros and cons of each.
+
+If you're more familiar with Unity's interface and prefer to manage your assets from within the editor itself, then the Unity Asset Store is recommended. If you prefer having faster access to updates, then GitHub is recommended. If you must, you can download it and then drag it into your project like any other set of assets.
+
+### Setup
+
+When Ensō is installed into your project, you need to put it into your scene. Select the object in your scene you want the music to come from (like, say, your main camera) and then go to **Component > Audio > Ensō Music Player**. When you do this, the Music Player component will be added to your object. It functions like any other Unity component, so you can reference it in your other scripts.
+
+Looking at the component, you'll see a few options. Under **Track Settings**, you'll see a variable called **Tracks**. Click on the arrow at the side to expand it. Set the **Size** variable to the number of songs you want to have in your scene, and then track objects will be added to the list. Each one has the following fields:
+
+* Name: The name of the track. Give each one of these a unique name, or else unexpected behavior might result.
+* Track: The sound file for the track. You can put in any Unity-supported file type, but Ensō works easiest with OGG files (Issue #11).
+* Loop Points: This contains two sub-settings, **Sample Loop Start** and **Sample Loop Length**. If the track you selected has LOOPSTART and LOOPLENGTH metadata tags, as you may be familiar with if you've used the RPG Maker series of game engines, Ensō will read those automatically (currently only for OGGs; see Issue #11) if these values are kept at 0. If you want to specify the starting time when the song starts to loop and how long the loop will last, respectively, you can set these to whatever you need. Note that these are in *samples*, **not** seconds.
+
+Set each object up with a unique name, a track, and loop points (if necessary; leave them at 0 if they have the aforementioned meta tags and you want to use those). Now you're ready to use Ensō in your scene!
+
+### Basic Use
