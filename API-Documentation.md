@@ -1,3 +1,7 @@
+***
+# This page is still under construction.
+***
+
 # API Documentation
 
 The following is a list of all available functions and settings Ensō supports.
@@ -32,17 +36,38 @@ The following is a list of all available functions and settings Ensō supports.
 
 ### Functions
 
+#### void FadeInAtPoint(string name, float time)
+
+(v1.1) Fades in the track with the given name starting at the given point on its timeline.
+
+name: The name of the track to play. Note that this name is the unique name that the developer assigns each track, not the name of the asset itself.
+time: The time to fade the track in at, in seconds
+
+#### void FadeInAtPoint(MusicTrack track, float time)
+
+(v1.1) Fades in the track with the given name starting at the given point on its timeline.
+
+name: The track to play
+time: The time to fade the track in at, in seconds
+
 #### void Play(string trackName)
 
 (v1.0) Plays a music track.
 
-trackName: The name of the track to play
+trackName: The name of the track to play. Note that this name is the unique name that the developer assigns each track, not the name of the asset itself.
 
 #### void Play(MusicTrack track)
 
 (v1.0) Plays a music track.
 
 track: The track to play
+
+#### void PlayAtPoint(MusicTrack track, float time)
+
+(v1.1) Plays the track starting at the given point on its timeline.
+
+track: The track to play
+time: The time to play the track at, in seconds
 
 #### void Scrub(float time)
 
