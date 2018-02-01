@@ -12,7 +12,7 @@ If you're more familiar with Unity's interface and prefer to manage your assets 
 
 When Ensō is installed into your project, you need to put it into your scene. Select the object in your scene you want the music to come from (like, say, your main camera) and then go to **Component > Audio > Ensō Music Player**. When you do this, the Music Player component will be added to your object. It functions like any other Unity component, so you can reference it in your other scripts.
 
-Looking at the component, you'll see a few options. Under **Track Settings**, you'll see a variable called **Tracks**. Click on the arrow at the side to expand it. Set the **Size** variable to the number of songs you want to have in your scene, and then track objects will be added to the list. Each one has the following fields:
+Looking at the component in the Inspector, you'll see a few options. Under **Track Settings**, you'll see a variable called **Tracks**. Click on the arrow at the side to expand it. Set the **Size** variable to the number of songs you want to have in your scene, and then track objects will be added to the list. Each one has the following fields:
 
 * Name: The name of the track. Give each one of these a unique name, or else unexpected behavior might result.
 * Track: The sound file for the track. You can put in any Unity-supported file type, but Ensō works easiest with OGG files (Issue #11).
