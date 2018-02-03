@@ -192,8 +192,22 @@ The following types are supported but aren't currently working entirely as inten
 
 ## Functions
 
-### int TimeToSamples(float time)
+### int SamplesToSeconds(int samples)
+
+(v1.2) Converts the inputted time in samples to its equivalent in seconds.
+
+samples: The time in samples to convert
+
+### int SecondsToSamples(float seconds)
+
+(v1.2) Converts the inputted time in seconds to its equivalent time in samples.
+
+seconds: The time in seconds to convert
+
+### int TimeToSamples(float time) [deprecated]
 
 (v1.1) Converts the inputted time to its equivalent time in samples.
 
 time: The time along the track's timeline, in seconds
+
+*Note: This function is deprecated as of v1.2. Please use **SecondsToSamples()** instead.*
