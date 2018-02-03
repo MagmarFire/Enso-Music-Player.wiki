@@ -2,11 +2,9 @@
 # This page is still under construction.
 ***
 
-# API Documentation
-
 The following is a list of all available functions and settings Ensō supports.
 
-## MusicPlayer
+# MusicPlayer
 
 ### Settings
 
@@ -32,16 +30,50 @@ The following is a list of all available functions and settings Ensō supports.
 
 #### float Volume
 
-(v1.0) The player's volume. Accepts values from 0 to 1.
+(v1.0) The player's volume. Although this is technically not a readonly value, it should only be used as one. **Using this to set the volume of the player will result in unexpected behavior.**
 
 ### Functions
+
+#### CrossFadeAtPoint(string name, float time)
+
+(v1.1) Crossfades to the track with the given name at the given point on its timeline.
+
+* name: The name of the track
+* time: The playback time for the track being crossfaded to, in seconds
+
+#### CrossFadeAtPoint(MusicTrack track, time)
+
+(v1.1) Crossfades to the given track at the given point on its timeline
+
+* track: The track to crossfade to
+* time: The playback time for the track being crossfaded to, in seconds
+
+#### void CrossFadeTo(string name)
+
+(v1.0) Crossfades to the track with the given name.
+
+* name: The name of the track
+
+#### void CrossFadeTo(MusicTrack track)
+
+(v1.0) Crossfades to the given track.
+
+* track: The track to crossfade to
+
+#### void FadeIn()
+
+(v1.0) Fades in the currently-playing track.
+
+#### void FadeOut()
+
+(v1.0) Fades out the currently-playing track.
 
 #### void FadeInAtPoint(string name, float time)
 
 (v1.1) Fades in the track with the given name starting at the given point on its timeline.
 
-name: The name of the track to play. Note that this name is the unique name that the developer assigns each track, not the name of the asset itself.
-time: The time to fade the track in at, in seconds
+* name: The name of the track to play. Note that this name is the unique name that the developer assigns each track, not the name of the asset itself.
+* time: The time to fade the track in at, in seconds
 
 #### void FadeInAtPoint(MusicTrack track, float time)
 
@@ -49,6 +81,20 @@ time: The time to fade the track in at, in seconds
 
 name: The track to play
 time: The time to fade the track in at, in seconds
+
+#### MusicTrack GetTrackByName(string name)
+
+(v1.0) Gets the track with the given name. Will throw a KeyNotFoundException if a track with the given name isn't found.
+
+name: The name of the track to retrieve
+
+#### void Pause()
+
+(v1.1) Pauses the current track
+
+#### void Unpause()
+
+(v1.1) Unpauses the current track
 
 #### void Play(string trackName)
 
@@ -66,8 +112,8 @@ track: The track to play
 
 (v1.1) Plays the track starting at the given point on its timeline.
 
-track: The track to play
-time: The time to play the track at, in seconds
+* track: The track to play
+* time: The time to play the track at, in seconds
 
 #### void Scrub(float time)
 
@@ -80,3 +126,78 @@ time: How far along to scrub the track, in seconds
 (v1.1) Scrubs the currently-playing track to a specific point in its timeline.
 
 percentage: How far along to scrub the track, as a percentage of the track's length
+
+#### void SetVolume(float volume)
+
+(v1.0) Sets the volume of the music player. Does nothing if the player is in the middle of fading.
+
+volume: The volume level, from 0.0 to 1.0
+
+#### void Stop()
+
+(v1.1) Stops the currently-playing track.
+
+### Events
+
+#### FadeInComplete(MusicPlayerEventArgs event)
+
+(v1.1) Called when a fadeout is completed.
+
+#### FadeOutComplete(MusicPlayerEventArgs event)
+
+(v1.1) Called when a fade in is completed.
+
+***
+
+# MusicTrack
+
+## Settings
+
+### string Name
+
+(v1.0) The name of the track. This is used to uniquely identify the track in the entire playlist. **Having tracks with the same name will result in unexpected behavior.**
+
+### AudioClip Track
+
+(v1.0) The audio asset. Any Unity-supported audio type can be used, but Ensō currently works best with OGG files (see Issue #11).
+
+The following types are currently supported:
+
+* .ogg
+
+The following types are supported but currently untested:
+
+* .mp3
+* .aiff / .aif
+* .mod
+* .it
+* .s3m
+* .xm
+
+The following types are supported but aren't currently working entirely as intended:
+
+* .wav (see Issue #11; you must set **sampleLoopStart** and **sampleLoopLength** manually)
+
+### int LoopPoints.sampleLoopStart
+
+(v1.0) When the loop will start for this track, in samples. Set to 0 to use the defaults defined in the track's metadata.
+
+### int LoopPoints.sampleLoopLength
+
+(v1.0) How long a loop will last before the song's playback position returns to **sampleLoopStart**, in samples. Set to 0 to use the defaults defined in the track's metadata.
+
+### int LengthInSamples
+
+(v1.1) The sum of the lengths of the intro clip and loop clip, in samples.
+
+### float LengthInSeconds
+
+(v1.1) The sum of the lengths of the intro clip and loop clip, in seconds.
+
+## Functions
+
+### int TimeToSamples(float time)
+
+(v1.1) Converts the inputted time to its equivalent time in samples.
+
+time: The time along the track's timeline, in seconds
