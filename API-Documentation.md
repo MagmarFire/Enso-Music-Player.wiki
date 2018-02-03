@@ -1,7 +1,3 @@
-***
-# This page is still under construction.
-***
-
 The following is a list of all available functions and settings Ensō supports.
 
 # MusicPlayer
