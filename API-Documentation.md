@@ -161,6 +161,7 @@ The following types work as intended:
 
 * .ogg
 * .aiff / .aif
+* .mp3
 
 The following types are currently untested:
 
@@ -175,7 +176,7 @@ The following types do not work as intended but have workarounds:
 
 The following types are not yet supported:
 
-* .mp3 (see Issue #16)
+* *None*
 
 ### int LoopPoints.sampleLoopStart
 
