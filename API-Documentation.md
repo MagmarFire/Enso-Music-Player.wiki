@@ -192,7 +192,7 @@ The following types do not work as intended but have workarounds:
 
 ## Functions
 
-### int SamplesToSeconds(int samples)
+### float SamplesToSeconds(int samples)
 
 (v1.2) Converts the inputted time in samples to its equivalent in seconds.
 
