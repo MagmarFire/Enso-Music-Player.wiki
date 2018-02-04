@@ -155,22 +155,22 @@ volume: The volume level, from 0.0 to 1.0
 
 ### AudioClip Track
 
-(v1.0) The audio asset. Any Unity-supported audio type can be used, but Ensō currently works best with OGG files (see Issue #11).
+(v1.0) The audio asset. Any Unity-supported audio type can be used, but some work better than others.
 
-The following types are currently supported:
+The following types work as intended:
 
 * .ogg
+* .aiff / .aif
 
 The following types are supported but currently untested:
 
 * .mp3
-* .aiff / .aif
 * .mod
 * .it
 * .s3m
 * .xm
 
-The following types are supported but aren't currently working entirely as intended:
+The following types do not work as intended but have workarounds:
 
 * .wav (see Issue #11; you must set **sampleLoopStart** and **sampleLoopLength** manually)
 
