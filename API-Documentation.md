@@ -162,9 +162,8 @@ The following types work as intended:
 * .ogg
 * .aiff / .aif
 
-The following types are supported but currently untested:
+The following types are currently untested:
 
-* .mp3
 * .mod
 * .it
 * .s3m
@@ -173,6 +172,10 @@ The following types are supported but currently untested:
 The following types do not work as intended but have workarounds:
 
 * .wav (see Issue #11; you must set **sampleLoopStart** and **sampleLoopLength** manually)
+
+The following types are not yet supported:
+
+* .mp3 (see Issue #16)
 
 ### int LoopPoints.sampleLoopStart
 
