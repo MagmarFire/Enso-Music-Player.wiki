@@ -190,23 +190,23 @@ The following types are not yet supported:
 
 (v1.2) If this is true, Ensō will automatically adjust the set loop points for any change in frequency that may have happened when importing the audio clip into Unity. Set it to false if you want to calculate the compensation yourself and to use the loop points as written.
 
-### int Channels
+### int Channels [readonly]
 
 (v1.2) The number of audio channels the track has.
 
-### int Frequency
+### int Frequency [readonly]
 
 (v1.2) The new frequency of the track. This may be different than the track's original frequency before it was imported.
 
-### float FrequencyRatio
+### float FrequencyRatio [readonly]
 
 (v1.2) The ratio between the new, Unity-assigned frequency and the track's original frequency.
 
-### int LengthInSamples
+### int LengthInSamples [readonly]
 
 (v1.1) The sum of the lengths of the intro clip and loop clip, in samples.
 
-### float LengthInSeconds
+### float LengthInSeconds [readonly]
 
 (v1.1) The sum of the lengths of the intro clip and loop clip, in seconds.
 
