@@ -8,10 +8,8 @@ To fix this, check to make sure that the sum of the LOOPSTART and LOOPLENGTH doe
 
 This may be caused by Unity changing the track's frequency while you weren't looking. In my experience, using a weird frequency like 28637 Hz may cause Unity to go, "lol, nope!" and change it to something more normal like 32 kHz. The track ends up sounding more-or-less the same, but it does invalidate your old loop points.
 
-There is an outstanding issue for this (#16). Until it's fixed, the simplest solution is to open the sound file up in Audacity or the like and export it again with a standard frequency. The round options Audacity suggests (32 kHz, 44.1 kHz, 48 kHz, etc.) are probably safe bets.
+To make up for this, Ensō will check the old frequency, compare it to the new one, and update the loop points you set under the hood, so normally, this shouldn't be a problem. But if you are encountering this, it may be up to you to take matters into your own hands.
 
-From there, multiply the loop points you calculated by the ratio of the new frequency and the old one, or
+You can turn off automatic compensation by unchecking the **Compensate for Frequency** box. This way, you can use your own values, if you choose to find ones yourself that work.
 
-new point = old point * new frequency / old frequency
-
-And then modify the original metadata or override them in Unity with those new values, and it should work as expected again.
+If this *still* doesn't work, then I suggest opening up the sound clip in Audacity or something and exporting it at a standard frequency (32 kHz is a nice, round number that Unity seems to like). From there, you can adjust your loop points as before.
