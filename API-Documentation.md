@@ -186,6 +186,22 @@ The following types are not yet supported:
 
 (v1.0) How long a loop will last before the song's playback position returns to **sampleLoopStart**, in samples. Set to 0 to use the defaults defined in the track's metadata.
 
+### bool LoopPoints.compensateForFrequency
+
+(v1.2) If this is true, Ensō will automatically adjust the set loop points for any change in frequency that may have happened when importing the audio clip into Unity. Set it to false if you want to calculate the compensation yourself and to use the loop points as written.
+
+### int Channels
+
+(v1.2) The number of audio channels the track has.
+
+### int Frequency
+
+(v1.2) The new frequency of the track. This may be different than the track's original frequency before it was imported.
+
+### float FrequencyRatio
+
+(v1.2) The ratio between the new, Unity-assigned frequency and the track's original frequency.
+
 ### int LengthInSamples
 
 (v1.1) The sum of the lengths of the intro clip and loop clip, in samples.
