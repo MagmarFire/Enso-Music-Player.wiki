@@ -162,6 +162,7 @@ The following types work as intended:
 * .ogg
 * .aiff / .aif
 * .mp3
+* .wav (v1.2 and later)
 
 The following types are currently untested:
 
@@ -172,7 +173,7 @@ The following types are currently untested:
 
 The following types do not work as intended but have workarounds:
 
-* .wav (see Issue #11; you must set **sampleLoopStart** and **sampleLoopLength** manually)
+* .wav (v1.1 and below; you must set **sampleLoopStart** and **sampleLoopLength** manually)
 
 The following types are not yet supported:
 
