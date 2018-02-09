@@ -137,11 +137,11 @@ volume: The volume level, from 0.0 to 1.0
 
 #### FadeInComplete(MusicPlayerEventArgs event)
 
-(v1.1) Called when a fadeout is completed.
+(v1.1) Called when a fade in is completed.
 
 #### FadeOutComplete(MusicPlayerEventArgs event)
 
-(v1.1) Called when a fade in is completed.
+(v1.1) Called when a fadeout is completed.
 
 ***
 
