@@ -15,8 +15,8 @@ When Ensō is installed into your project, you need to put it into your scene. S
 Looking at the component in the Inspector, you'll see a few options. Under **Track Settings**, you'll see a variable called **Tracks**. Click on the arrow at the side to expand it. Set the **Size** variable to the number of songs you want to have in your scene, and then track objects will be added to the list. Each one has the following fields:
 
 * Name: The name of the track. Give each one of these a unique name, or else unexpected behavior might result.
-* Track: The sound file for the track. You can put in any Unity-supported file type, but Ensō works easiest with OGG files (Issue #11).
-* Loop Points: This contains two sub-settings, **Sample Loop Start** and **Sample Loop Length**. If the track you selected has LOOPSTART and LOOPLENGTH metadata tags, as you may be familiar with if you've used the RPG Maker series of game engines, Ensō will read those automatically (currently only for OGGs; see Issue #11) if these values are kept at 0. If you want to specify the starting time when the song starts to loop and how long the loop will last, respectively, you can set these to whatever you need. Note that these are in *samples*, **not** seconds.
+* Track: The sound file for the track. You can use any Unity-supported file type.
+* Loop Points: This contains two sub-settings, **Sample Loop Start** and **Sample Loop Length**. If the track you selected has LOOPSTART and LOOPLENGTH metadata tags, as you may be familiar with if you've used the RPG Maker series of game engines, Ensō will read those automatically if these values are kept at 0. If you want to specify the starting time when the song starts to loop and how long the loop will last, respectively, you can set these to whatever you need. Note that these are in *samples*, **not** seconds.
 
 Set each object up with a unique name, a track, and loop points (if necessary; leave them at 0 if they have the aforementioned meta tags and you want to use those). Now you're ready to use Ensō in your scene!
 
