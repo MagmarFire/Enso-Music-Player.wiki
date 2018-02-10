@@ -8,7 +8,7 @@ Before you can do anything, obviously, you must first download Ensō and import 
 
 If you're more familiar with Unity's interface and prefer to manage your assets from within the editor itself, then the Unity Asset Store is recommended. If you prefer having faster access to updates, then GitHub is recommended. If you must, you can download it and then drag it into your project like any other set of assets.
 
-Be advised that you'll only be able to use the Asset Store version if you have the latest version of Unity. That means you must either upgrade to the latest version before downloading the Asset Store version or simply use the Asset Store version.
+Be advised that you'll only be able to use the Asset Store version if you have the latest version of Unity. That means you must either upgrade to the latest version before downloading the Asset Store version or simply use the GitHub version.
 
 ### Setup
 
