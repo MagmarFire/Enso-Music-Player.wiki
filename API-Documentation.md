@@ -143,6 +143,10 @@ volume: The volume level, from 0.0 to 1.0
 
 (v1.1) Called when a fadeout is completed.
 
+#### TrackEndOrLoop(MusicPlayerEventArgs event)
+
+(v1.3) Called when a track completes a loop or ends. This is called before TrackEnd or TrackLoop.
+
 ***
 
 # MusicTrack
