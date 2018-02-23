@@ -30,31 +30,35 @@ The following is a list of all available functions and settings Ensō supports.
 
 ### Functions
 
-#### CrossFadeAtPoint(string name, float time)
+#### CrossFadeAtPoint(string name, float time[, int timesToLoop = 0])
 
 (v1.1) Crossfades to the track with the given name at the given point on its timeline.
 
 * name: The name of the track
 * time: The playback time for the track being crossfaded to, in seconds
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
-#### CrossFadeAtPoint(MusicTrack track, time)
+#### CrossFadeAtPoint(MusicTrack track, float time[, timesToLoop = 0])
 
 (v1.1) Crossfades to the given track at the given point on its timeline
 
 * track: The track to crossfade to
 * time: The playback time for the track being crossfaded to, in seconds
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
-#### void CrossFadeTo(string name)
+#### void CrossFadeTo(string name[, int timesToLoop = 0])
 
 (v1.0) Crossfades to the track with the given name.
 
 * name: The name of the track
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
-#### void CrossFadeTo(MusicTrack track)
+#### void CrossFadeTo(MusicTrack track[, int timesToLoop = 0))
 
 (v1.0) Crossfades to the given track.
 
 * track: The track to crossfade to
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
 #### void FadeIn()
 
@@ -64,19 +68,21 @@ The following is a list of all available functions and settings Ensō supports.
 
 (v1.0) Fades out the currently-playing track.
 
-#### void FadeInAtPoint(string name, float time)
+#### void FadeInAtPoint(string name, float time[, int timesToLoop = 0])
 
 (v1.1) Fades in the track with the given name starting at the given point on its timeline.
 
 * name: The name of the track to play. Note that this name is the unique name that the developer assigns each track, not the name of the asset itself.
 * time: The time to fade the track in at, in seconds
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
-#### void FadeInAtPoint(MusicTrack track, float time)
+#### void FadeInAtPoint(MusicTrack track, float time[, int timesToLoop = 0])
 
 (v1.1) Fades in the track with the given name starting at the given point on its timeline.
 
 name: The track to play
 time: The time to fade the track in at, in seconds
+timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
 #### MusicTrack GetTrackByName(string name)
 
@@ -92,24 +98,27 @@ name: The name of the track to retrieve
 
 (v1.1) Unpauses the current track
 
-#### void Play(string trackName)
+#### void Play(string trackName[, int timesToLoop = 0])
 
 (v1.0) Plays a music track.
 
-trackName: The name of the track to play. Note that this name is the unique name that the developer assigns each track, not the name of the asset itself.
+* trackName: The name of the track to play. Note that this name is the unique name that the developer assigns each track, not the name of the asset itself.
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
-#### void Play(MusicTrack track)
+#### void Play(MusicTrack track[, int timesToLoop = 0])
 
 (v1.0) Plays a music track.
 
-track: The track to play
+* track: The track to play
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
-#### void PlayAtPoint(MusicTrack track, float time)
+#### void PlayAtPoint(MusicTrack track, float time[, int timesToLoop = 0])
 
 (v1.1) Plays the track starting at the given point on its timeline.
 
 * track: The track to play
 * time: The time to play the track at, in seconds
+* timesToLoop (v1.3): The number of times to loop the track. Set to 0 for endless play.
 
 #### void Scrub(float time)
 
@@ -145,7 +154,15 @@ volume: The volume level, from 0.0 to 1.0
 
 #### TrackEndOrLoop(MusicPlayerEventArgs event)
 
-(v1.3) Called when a track completes a loop or ends. This is called before TrackEnd or TrackLoop.
+(v1.3) Called when a track completes a loop or ends. This is called after TrackEnd or TrackLoop.
+
+### TrackEnd(MusicPlayerEventArgs event)
+
+(v1.3) Called when a track ends but not when it loops. This is called before TrackEndOrLoop.
+
+### TrackLoop(MusicPlayerEventArgs event)
+
+(v1.3) Called when a track loops but not when it ends. This is called before TrackEndOrLoop.
 
 ***
 
