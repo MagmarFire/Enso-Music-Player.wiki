@@ -24,9 +24,13 @@ The following is a list of all available functions and settings Ensō supports.
 
 (v1.0) The track that is currently playing.
 
-#### float Volume
+#### float StartVolume
 
-(v1.0) The player's volume. Although this is technically not a readonly value, it should only be used as one. **Using this to set the volume of the player will result in unexpected behavior.**
+(v1.4) The volume the player will be initialized to when the scene loads. Setting this value after the fact will do nothing. To change the volume, use SetVolume().
+
+#### float Volume [readonly]
+
+(v1.0) The player's volume. Officially made readonly as of v1.4.
 
 ### Functions
 
