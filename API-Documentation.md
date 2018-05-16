@@ -62,11 +62,15 @@ The following is a list of all available functions and settings Ensō supports.
 
 #### void FadeIn()
 
-(v1.0) Fades in the currently-playing track.
+(v1.0) Fades in the currently-playing track. As of v1.4, this function fades in the audio up to the main player's volume. Does nothing if the audio's already turned up to the player's volume. This function does *not* mutate the main player's volume. To do so, use SetVolume().
 
 #### void FadeOut()
 
-(v1.0) Fades out the currently-playing track.
+(v1.0) Fades out the currently-playing track. As of v1.4, this function fades out the audio all the way to 0. Does nothing if the audio's already turned all the way down. This function does *not* mutate the main player's volume. To do so, use SetVolume().
+
+#### void FadeTo(float volume)
+
+(v1.4) Fades the currently-playing track towards a particular volume level. Does nothing if the audio's already turned to this level. This function does *not* mutate the main player's volume. To do so, use SetVolume().
 
 #### void FadeInAtPoint(string name, float time[, int timesToLoop = 0])
 
@@ -156,11 +160,11 @@ volume: The volume level, from 0.0 to 1.0
 
 (v1.3) Called when a track completes a loop or ends. This is called after TrackEnd or TrackLoop.
 
-### TrackEnd(MusicPlayerEventArgs event)
+#### TrackEnd(MusicPlayerEventArgs event)
 
 (v1.3) Called when a track ends but not when it loops. This is called before TrackEndOrLoop.
 
-### TrackLoop(MusicPlayerEventArgs event)
+#### TrackLoop(MusicPlayerEventArgs event)
 
 (v1.3) Called when a track loops but not when it ends. This is called before TrackEndOrLoop.
 
