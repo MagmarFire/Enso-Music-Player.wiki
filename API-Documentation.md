@@ -216,6 +216,10 @@ The following types are not yet supported:
 
 (v1.0) How long a loop will last before the song's playback position returns to **sampleLoopStart**, in samples. Set to 0 to use the defaults defined in the track's metadata.
 
+### string LoopPoints.RelativeFilePath
+
+(v1.4.1) The path to the audio clip, relative to your project's Asset folder. For example, if you have a folder in the root of your project called `Music` and your audio clip is named `test.ogg`, you'd set this as `Music/test.ogg`. If you're setting all the information yourself instead of using the original audio file's metadata, and if you're not compensating for frequency changes, you don't need to set this.
+
 ### bool LoopPoints.compensateForFrequency
 
 (v1.2) If this is true, Ensō will automatically adjust the set loop points for any change in frequency that may have happened when importing the audio clip into Unity. Set it to false if you want to calculate the compensation yourself and to use the loop points as written.
